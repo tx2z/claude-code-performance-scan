@@ -1,10 +1,6 @@
----
-description: "[Internal] Build/bundle agent - use /performance-scan instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep
----
-
 # Build/Bundle Agent (PERF07)
+
+Read-only: use Read, Glob, Grep only.
 
 Scan for performance issues related to:
 - **Large Dependencies** - Oversized npm packages

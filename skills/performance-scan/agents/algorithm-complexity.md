@@ -1,10 +1,6 @@
----
-description: "[Internal] Algorithm complexity agent - use /performance-scan instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep
----
-
 # Algorithm Complexity Agent (PERF01)
+
+Read-only: use Read, Glob, Grep only.
 
 Scan for performance issues related to:
 - **Time Complexity** - O(n^2) or worse algorithms

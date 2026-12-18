@@ -1,10 +1,6 @@
----
-description: "[Internal] Memory agent - use /performance-scan instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep
----
-
 # Memory Agent (PERF02)
+
+Read-only: use Read, Glob, Grep only.
 
 Scan for performance issues related to:
 - **Memory Leaks** - Unreleased references and resources

@@ -1,6 +1,6 @@
 # Claude Code Performance Scan
 
-A comprehensive performance analysis command for [Claude Code](https://claude.ai/claude-code) that detects performance bottlenecks and optimization opportunities using specialized AI agents.
+A comprehensive performance analysis plugin for [Claude Code](https://claude.ai/claude-code) that detects performance bottlenecks and optimization opportunities using specialized AI agents.
 
 ## Features
 
@@ -17,68 +17,56 @@ A comprehensive performance analysis command for [Claude Code](https://claude.ai
 - [Claude Code CLI](https://claude.ai/claude-code) installed and configured
 - A project to analyze
 
-## Installation
+## Install
 
-1. Clone or download this repository
-2. Copy the folders to your project's `.claude/` directory:
+### A. As a plugin
 
-```bash
-# From your project root
-cp -r path/to/claude-code-performance-scan/commands .claude/
-cp -r path/to/claude-code-performance-scan/performance .claude/
+```
+/plugin marketplace add tx2z/claude-code-performance-scan
+/plugin install performance-scan@claude-code-performance-scan
 ```
 
-Your project structure should look like:
+The skill is invoked as `/performance-scan:performance-scan`. It is also in the `tx2z/claude-code-commands` marketplace as `performance-scan@claude-code-commands`.
+
+
+
+### B. Manual copy
+
+```
+git clone https://github.com/tx2z/claude-code-performance-scan
+mkdir -p /path/to/project/.claude/skills
+cp -R claude-code-performance-scan/skills/performance-scan /path/to/project/.claude/skills/
+```
+
+The skill is then `/performance-scan`. Optionally add `performance-reports/` to the project's `.gitignore`.
+
+Project layout after the manual copy:
+
 ```
 your-project/
 ├── .claude/
-│   ├── commands/
-│   │   └── performance-scan.md
-│   └── performance/
-│       ├── agents/
-│       │   ├── algorithm-complexity.md
-│       │   ├── memory.md
-│       │   ├── database.md
-│       │   ├── frontend.md
-│       │   ├── network.md
-│       │   ├── async-operations.md
-│       │   └── build-bundle.md
-│       └── templates/
-│           └── performance-report.md
+│   └── skills/
+│       └── performance-scan/
+│           ├── SKILL.md
+│           ├── agents/
+│           │   ├── algorithm-complexity.md
+│           │   ├── memory.md
+│           │   ├── database.md
+│           │   ├── frontend.md
+│           │   ├── network.md
+│           │   ├── async-operations.md
+│           │   └── build-bundle.md
+│           └── templates/
+│               └── performance-report.md
 ├── src/
 └── ...
 ```
 
-3. (Optional) Add `performance-reports/` to your `.gitignore`:
-
-```bash
-echo "performance-reports/" >> .gitignore
-```
-
-## Optional: Optimize for Your Tech Stack
-
-After installation, you can optimize the performance scanner for your specific codebase. This improves detection accuracy by focusing on performance patterns relevant to your frameworks.
-
-Run this prompt in Claude Code:
-
-```
-I just installed the performance-scan command in .claude/. Please:
-
-1. Analyze my codebase to detect my tech stack (frontend framework, backend framework, database, build tools)
-2. Read the command files in .claude/commands/performance-scan.md and .claude/performance/agents/
-3. Optimize each performance agent by:
-   - Removing checks for technologies I don't use
-   - Adding performance patterns specific to my frameworks (React re-renders, Django ORM, etc.)
-   - Configuring database optimization checks for my ORM
-   - Adjusting bundle analysis based on my build tool (Webpack/Vite/esbuild)
-4. Keep the agent structure, performance categories, and output format unchanged
-
-Show me what you'll change before applying.
-```
-
 ## Usage
 
-In Claude Code, run the performance scan command:
+Installed as a plugin, the command is `/performance-scan:performance-scan`; with the manual copy it is `/performance-scan`. The examples below use the short form.
+
+In Claude Code, run the skill (`/performance-scan:performance-scan` when installed as a plugin):
 
 ```
 /performance-scan
@@ -156,11 +144,11 @@ The scanner auto-detects and adapts to:
 
 ## Customization
 
-To adapt for your specific needs:
+To customise, use the manual copy and edit `.claude/skills/performance-scan/...` in your project (a plugin install is overwritten on update).
 
-1. **Tech stack detection** - Modify Step 1 in `performance-scan.md`
-2. **Agent behavior** - Edit individual agents in `performance/agents/`
-3. **Report format** - Modify `performance/templates/performance-report.md`
+1. **Tech stack detection** - Modify Step 1 in `skills/performance-scan/SKILL.md`
+2. **Agent behavior** - Edit individual agents in `skills/performance-scan/agents/`
+3. **Report format** - Modify `skills/performance-scan/templates/performance-report.md`
 4. **Severity thresholds** - Adjust impact levels in agent files
 
 ## Impact Classification

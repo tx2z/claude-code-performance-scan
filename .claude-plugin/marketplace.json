@@ -1,0 +1,14 @@
+{
+  "name": "claude-code-performance-scan",
+  "description": "Comprehensive performance scan with specialized agents and a markdown report.",
+  "owner": {
+    "name": "Jesús Pérez Paz"
+  },
+  "plugins": [
+    {
+      "name": "performance-scan",
+      "source": "./",
+      "description": "Comprehensive performance scan with specialized agents and a markdown report."
+    }
+  ]
+}

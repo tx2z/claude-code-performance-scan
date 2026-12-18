@@ -1,10 +1,6 @@
----
-description: "[Internal] Network agent - use /performance-scan instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep
----
-
 # Network Agent (PERF05)
+
+Read-only: use Read, Glob, Grep only.
 
 Scan for performance issues related to:
 - **Missing Compression** - Uncompressed responses
