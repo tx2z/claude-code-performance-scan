@@ -1,10 +1,6 @@
----
-description: "[Internal] Database agent - use /performance-scan instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep
----
-
 # Database Agent (PERF03)
+
+Read-only: use Read, Glob, Grep only.
 
 Scan for performance issues related to:
 - **N+1 Queries** - Multiple queries where one would suffice

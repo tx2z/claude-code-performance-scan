@@ -1,10 +1,6 @@
----
-description: "[Internal] Async operations agent - use /performance-scan instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep
----
-
 # Async Operations Agent (PERF06)
+
+Read-only: use Read, Glob, Grep only.
 
 Scan for performance issues related to:
 - **Sequential Async** - Serial operations that could be parallel

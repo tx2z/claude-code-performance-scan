@@ -1,7 +1,9 @@
 ---
-description: Run comprehensive performance scan with specialized agents (project)
-allowed-tools: Bash(ls:*), Bash(cat:*), Bash(find:*), Bash(npm run build:*), Read, Glob, Grep, Edit, Write, Task, AskUserQuestion, WebSearch
+name: performance-scan
+description: Run a comprehensive performance scan with specialized agents and write a report
 argument-hint: "[scope: full|quick|frontend|backend|database|memory|bundle|runtime|network]"
+allowed-tools: Read Glob Grep Edit Write Agent AskUserQuestion WebSearch Bash(ls *) Bash(cat *) Bash(find *) Bash(npm run build *)
+disable-model-invocation: true
 ---
 
 # Performance Scanner
@@ -123,7 +125,7 @@ Use `AskUserQuestion` to confirm or get corrections.
 
 ## Step 2: Run Performance Agents
 
-Based on scope, spawn Task agents for each performance domain.
+Based on scope, spawn an `Agent` for each performance domain. Tell each spawned agent to read its prompt file at the path given below before it starts.
 
 ### Full Scan Agents (run sequentially)
 
@@ -131,37 +133,37 @@ Based on scope, spawn Task agents for each performance domain.
 
 **Agent 1: Algorithm Complexity (PERF01)**
 - Focus: Time complexity, data structure efficiency, memoization
-- Read: `.claude/performance/agents/algorithm-complexity.md`
+- Read: `${CLAUDE_SKILL_DIR}/agents/algorithm-complexity.md`
 - Prompt: Include detected tech stack, analyze loops, recursion, sorting, searching
 
 **Agent 2: Memory (PERF02)**
 - Focus: Memory leaks, allocation patterns, cleanup
-- Read: `.claude/performance/agents/memory.md`
+- Read: `${CLAUDE_SKILL_DIR}/agents/memory.md`
 - Prompt: Check for leaks, unbounded growth, closure retention
 
 **Agent 3: Database (PERF03)**
 - Focus: Query optimization, N+1, indexing
-- Read: `.claude/performance/agents/database.md`
+- Read: `${CLAUDE_SKILL_DIR}/agents/database.md`
 - Prompt: Include ORM type, analyze query patterns
 
 **Agent 4: Frontend (PERF04)**
 - Focus: Render performance, bundle size, Web Vitals
-- Read: `.claude/performance/agents/frontend.md`
+- Read: `${CLAUDE_SKILL_DIR}/agents/frontend.md`
 - Prompt: Check rendering, lazy loading, code splitting
 
 **Agent 5: Network (PERF05)**
 - Focus: Request efficiency, caching, compression
-- Read: `.claude/performance/agents/network.md`
+- Read: `${CLAUDE_SKILL_DIR}/agents/network.md`
 - Prompt: Analyze API calls, caching strategies, payload sizes
 
 **Agent 6: Async Operations (PERF06)**
 - Focus: Parallel execution, batching, debouncing
-- Read: `.claude/performance/agents/async-operations.md`
+- Read: `${CLAUDE_SKILL_DIR}/agents/async-operations.md`
 - Prompt: Check async patterns, Promise usage, event handling
 
 **Agent 7: Build/Bundle (PERF07)**
 - Focus: Dependencies, tree shaking, minification
-- Read: `.claude/performance/agents/build-bundle.md`
+- Read: `${CLAUDE_SKILL_DIR}/agents/build-bundle.md`
 - Prompt: Include build tool, analyze bundle composition
 
 ### Quick Scan Agents
@@ -220,7 +222,7 @@ Aggregate all findings and:
 
 Create report at: `performance-reports/YYYY-MM-DD-HHmm-scan.md`
 
-Use the template from `.claude/performance/templates/performance-report.md`
+Use the template from `${CLAUDE_SKILL_DIR}/templates/performance-report.md`
 
 Report structure:
 1. **Performance Score** - Overall score with breakdown
@@ -301,10 +303,10 @@ If user confirms, for each Quick Win:
 
 ## Customization Points
 
-To adapt for other projects, modify:
+To adapt it, install it with the manual copy (a plugin install is overwritten on update) and modify:
 
 1. **Tech stack detection** (Step 1) - Add patterns for your frameworks
-2. **Agent prompts** (Step 2) - Customize for your tech stack
+2. **Agent prompts** (Step 2, in `agents/`) - Customize for your tech stack
 3. **Report path** - Change `performance-reports/` if needed
 4. **Impact thresholds** - Adjust what counts as Critical/High/etc.
 5. **Quick Win criteria** - Modify effort/impact thresholds

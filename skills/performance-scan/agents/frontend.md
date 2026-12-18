@@ -1,10 +1,6 @@
----
-description: "[Internal] Frontend agent - use /performance-scan instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep
----
-
 # Frontend Agent (PERF04)
+
+Read-only: use Read, Glob, Grep only.
 
 Scan for performance issues related to:
 - **Render Blocking Resources** - CSS/JS blocking initial render
